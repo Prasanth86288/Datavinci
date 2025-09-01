@@ -89,6 +89,8 @@ const Home = () => {
       price: purchaseOption === 1 ? actualPrice : discountedPrice,
     });
     setQuantity(1);
+    setPurchaseOption(1);
+    setVarient(1)
   };
 
   return (
@@ -175,7 +177,7 @@ const Home = () => {
           <div className="disclaimer-container">
             <IoMdInformationCircleOutline
               className="home-info-icon"
-              onClick={() => setMagicCont(true)}
+              onClick={() => setMagicCont(prev => !prev)}
             />
             <span className="disclaimer-text">What is UMF and MGO?</span>
           </div>
