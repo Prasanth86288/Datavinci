@@ -7,7 +7,7 @@
   background-color: #fbf9f6;
   font-family: "Roboto";
   color: #313131;
-  height: 30vh;
+  height: 60vh;
 }
 
 .cart-list-container {
@@ -122,6 +122,10 @@
 }
 
 @media (max-width: 500px) {
+  .cart-container{
+    height: 30vh;
+  }
+  
   .cart-list-container {
     width: 100%;
   }
