@@ -88,6 +88,7 @@ const Home = () => {
       quantity,
       price: purchaseOption === 1 ? actualPrice : discountedPrice,
     });
+    setQuantity(1);
   };
 
   return (
