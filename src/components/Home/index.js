@@ -1,9 +1,11 @@
 import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { PiCaretLeftLight } from "react-icons/pi";
 import { PiCaretRightLight } from "react-icons/pi";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import { FaHeart } from "react-icons/fa";
 import { IoMdRefresh } from "react-icons/io";
+import { ClipLoader } from "react-spinners";
 
 import Header from "../Header";
 import "./index.css";
@@ -112,6 +114,9 @@ const Home = () => {
   const [bundleItem, setBundleItem] = useState(0);
   const [umf20plusSize, setUmf20plusSize] = useState("250g");
   const [umf24plusSize, setUmf24plusSize] = useState("250g");
+  const [addToCartLoading, setAddToCartLoading] = useState(false);
+  const [addBundleToCartLoading, setAddBundleToCartLoading] = useState(false);
+  const navigate = useNavigate();
   const { addCartItems, addcartBundleItem } = useContext(CartContext);
   const actualPrice = itemDetailsList[varient - 1].price * quantity;
   const discountedPrice = itemDetailsList[varient - 1].price * 0.8 * quantity;
@@ -165,26 +170,35 @@ const Home = () => {
   const bundleDiscountPrice = bundleTotalPrice * 0.9;
 
   const onClickedAddToCartBtn = () => {
+    setAddToCartLoading(true);
     addCartItems({
       ...itemDetailsList[varient - 1],
       quantity,
       price: purchaseOption === 1 ? actualPrice : discountedPrice,
     });
-    setQuantity(1);
-    setPurchaseOption(1);
-    setVarient(1);
+    setTimeout(() => {
+      setQuantity(1);
+      setPurchaseOption(1);
+      setVarient(1);
+      navigate("/cart");
+    }, 1000);
   };
 
   const onClickedAddBundleToCartBtn = () => {
+    setAddBundleToCartLoading(true);
     addcartBundleItem({
       ...bundleItemsList[bundleItem],
       umf20plusSize,
       umf24plusSize,
       bundleDiscountPrice,
     });
-    setUmf20plusSize("250g");
-    setUmf24plusSize("250g");
-    setBundleItem((prev) => (prev + 1) % bundleItemsList.length);
+
+    setTimeout(() => {
+      setUmf20plusSize("250g");
+      setUmf24plusSize("250g");
+      setBundleItem((prev) => (prev + 1) % bundleItemsList.length);
+      navigate("/cart");
+    }, 1000);
   };
 
   return (
@@ -499,7 +513,13 @@ const Home = () => {
               className="add-to-cart-btn"
               onClick={onClickedAddToCartBtn}
             >
-              ADD TO CART
+              {addToCartLoading ? (
+                <div className="lloading-cont">
+                  <ClipLoader color="#ffffff" size={12} />
+                </div>
+              ) : (
+                "ADD TO CART"
+              )}
             </button>
           </div>
           <div className="beauty-bundle-container">
@@ -610,7 +630,13 @@ const Home = () => {
                   className="add-bundle-to-cart-btn"
                   onClick={onClickedAddBundleToCartBtn}
                 >
-                  ADD BUNDLE TO CART
+                  {addBundleToCartLoading ? (
+                    <div className="lloading-cont">
+                      <ClipLoader color="#ffffff" size={9} />
+                    </div>
+                  ) : (
+                    "ADD BUNDLE TO CART"
+                  )}
                 </button>
               </div>
             </div>
